@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Organisation dashboard | AttachE{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+      <h2 class="h4 text-danger mb-1">{{ org.name }}</h2>
+      <span class="badge {% if org.status == 'approved' %}bg-success{% elif org.status == 'pending' %}bg-warning text-dark{% else %}bg-danger{% endif %}">{{ org.get_status_display }}</span>
+    </div>
+    {% if org.status == 'approved' %}
+      <a class="btn btn-success" href="{% url 'opportunity_create' %}">Post a new opportunity</a>
+    {% endif %}
+  </div>
+
+  {% if org.status == 'pending' %}
+    <div class="alert alert-warning">Your organisation is waiting for approval. We will email you as soon as
+      it is approved. After that, every opportunity you post appears on the Opportunities page immediately.</div>
+  {% elif org.status == 'rejected' %}
+    <div class="alert alert-danger">Your organisation was not approved, so you cannot post opportunities.</div>
+  {% endif %}
+
+  <div class="row g-3 mb-4">
+    <div class="col-4"><div class="card p-3 text-center no-hover"><div class="stat-number">{{ opportunities|length }}</div>
+      <div class="text-secondary small">Opportunities posted</div></div></div>
+    <div class="col-4"><div class="card p-3 text-center no-hover"><div class="stat-number">{{ live_count }}</div>
+      <div class="text-secondary small">Live now</div></div></div>
+    <div class="col-4"><div class="card p-3 text-center no-hover"><div class="stat-number">{{ total_applicants }}</div>
+      <div class="text-secondary small">Total applicants</div></div></div>
+  </div>
+
+  <h3 class="h5">Your opportunities</h3>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr><th>Job type</th><th>Location</th><th>Slots left</th><th>Deadline</th><th>Applicants</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+      {% for opp in opportunities %}
+        <tr>
+          <td>{{ opp.job_type }}</td>
+          <td>{{ opp.location }}</td>
+          <td>{{ opp.slots }}</td>
+          <td>{{ opp.deadline|date:"d M Y"|default:"-" }}</td>
+          <td>{{ opp.applicant_count }}</td>
+          <td>{{ opp.state }}</td>
+          <td class="text-nowrap">
+            <a class="btn btn-sm btn-success" href="{% url 'opportunity_applicants' opp.pk %}">Applicants</a>
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'opportunity_edit' opp.pk %}">Edit</a>
+            {% if opp.status == 'live' or opp.status == 'closed' %}
+              <form method="post" action="{% url 'opportunity_toggle' opp.pk %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-danger">{% if opp.status == 'live' %}Close{% else %}Re-open{% endif %}</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="text-secondary">You have not posted any opportunities yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="small text-secondary">Each application uses up one slot (a withdrawn application gives it back). A listing
+    that is full, expired or closed disappears from the public page. To receive more applications, use Edit to
+    raise the slots or move the deadline.</p>
+</div>
+{% endblock %}

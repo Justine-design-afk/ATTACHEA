@@ -1,0 +1,48 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables & local secrets
+.env
+.env.*
+local_settings.py
+
+# Django local database, media, and collected static files
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+/media
+/staticfiles
+
+# Logs and temporary files
+*.log
+*.pot
+*.mo
+celerybeat-schedule
+celerybeat.pid
+
+# Testing and coverage reports
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

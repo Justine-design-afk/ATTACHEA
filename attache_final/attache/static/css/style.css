@@ -1,0 +1,39 @@
+:root {
+    --brand-green: #1e8a3c;
+    --bg-soft: #fcf1f1;
+    --bg-muted: #f5f0f0;
+}
+
+.navbar { background-color: var(--bg-soft); }
+.navbar .nav-link { color: var(--brand-green); font-weight: 500; }
+.navbar .nav-link:hover { color: #14602a; }
+
+.card {
+    background-color: var(--bg-soft);
+    border: 1px solid #ffc0cb;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+.card.no-hover:hover { transform: none; box-shadow: none; }
+
+.footer { background-color: var(--bg-soft); }
+
+.hero { background-color: var(--bg-muted); }
+.step-icon { font-size: 2rem; color: var(--brand-green); }
+.stat-number { font-size: 2rem; font-weight: 700; color: var(--brand-green); }
+
+.reasons_2 { background-color: var(--bg-muted); padding: 1.5rem 0; }
+
+.register { text-align: center; }
+.details {
+    max-width: 480px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: var(--bg-soft);
+    border-radius: 8px;
+}
+
+.locked-note { background-color: var(--bg-muted); border-radius: 8px; padding: 1rem; }

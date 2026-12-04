@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Apply to {{ opportunity.organisation.name }} | AttachE{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <h2 class="h4 text-danger">Apply to {{ opportunity.organisation.name }}</h2>
+      <p class="text-secondary mb-1"><i class="bi bi-briefcase"></i> {{ opportunity.job_type }}
+        &middot; <i class="bi bi-geo-alt"></i> {{ opportunity.location }}
+        &middot; {{ opportunity.slots }} slot(s) left</p>
+      <p class="small text-secondary">The organisation will see these details and your account email
+        ({{ user.email }}). Your details are saved so the form is pre-filled next time.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            {{ field.label_tag }} {{ field }}
+            {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-success">Send application</button>
+        <a class="btn btn-outline-secondary" href="{% url 'opportunity_detail' opportunity.pk %}">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

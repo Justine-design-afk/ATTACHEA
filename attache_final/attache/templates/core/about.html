@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}About | AttachE{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h2 class="text-center mb-4">How to use the AttachE portal</h2>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card h-100 p-3 no-hover">
+        <h3 class="card-title text-danger h4">How the system works for students</h3>
+        <p class="small">If you are lost, follow these steps for smooth and easy use of the AttachE portal.</p>
+        <ol class="text-secondary">
+          <li>Create an account on the <a href="{% url 'signup' %}">Sign up</a> page.</li>
+          <li>Browse the <a href="{% url 'opportunity_list' %}">Opportunities</a> page, open a listing and apply with a short form. You get a confirmation email.</li>
+          <li>Track your applications on the My applications page. We email you whenever an organisation updates your status. You can withdraw an application if you change your mind.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 p-3 no-hover">
+        <h3 class="card-title text-danger h4">How the system works for organisations</h3>
+        <p class="small">If you are lost, follow these steps for smooth and easy use of the AttachE portal.</p>
+        <ol class="text-secondary">
+          <li>Open the <a href="{% url 'organisations' %}">Organisations</a> page and register your organisation.</li>
+          <li>Wait for our approval email (this happens once).</li>
+          <li>Post your attachment opportunities from your dashboard. They appear on the Opportunities page immediately.</li>
+          <li>See who applied, shortlist or accept candidates, and download the list. We email the students for you.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}For organisations | AttachE{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h3 class="text-center">Post industrial attachment opportunities in Kenya</h3>
+  <p class="text-secondary">Publish attachment opportunities and connect with motivated students from
+    universities and colleges across Kenya. Create an organisation account; once it is approved, every
+    opportunity you post goes live on the Opportunities page immediately, and you can see who applied
+    from your dashboard.</p>
+  <div class="text-center">
+    {% if my_org %}
+      <a class="btn btn-success" href="{% url 'org_dashboard' %}">Go to your dashboard</a>
+    {% else %}
+      <a class="btn btn-success me-2" href="{% url 'org_register' %}">Register your organisation</a>
+      <a class="btn btn-outline-success" href="{% url 'login' %}">Organisation log in</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="reasons_2 text-center mt-4">
+  <div class="container">
+    <h3 class="text-danger">Why should organisations publish on AttachE?</h3>
+    <ul class="list-unstyled mb-0">
+      <li class="mb-2"><span class="fw-bold">Reach ready attachment talent</span> &ndash; connect with
+        students actively seeking attachment placements in Kenya.</li>
+      <li class="mb-2"><span class="fw-bold">Publish in a few minutes</span> &ndash; post an opportunity with
+        one short form and it appears immediately.</li>
+      <li><span class="fw-bold">Manage applicants</span> &ndash; see who applied, shortlist candidates,
+        download the list and update their status. Students are notified by email.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

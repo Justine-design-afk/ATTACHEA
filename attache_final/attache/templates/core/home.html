@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Home | AttachE{% endblock %}
+{% block content %}
+<section class="hero text-center py-5 mb-5">
+  <div class="container">
+    <h1 class="h4">Launch your career with Kenya's premier platform connecting university students
+      directly to verified industrial attachments and internship opportunities.</h1>
+    <div class="row justify-content-center mt-4">
+      <div class="col-6 col-md-3"><div class="stat-number">{{ live_count }}</div>
+        <div class="text-secondary small">Live opportunities</div></div>
+      <div class="col-6 col-md-3"><div class="stat-number">{{ org_count }}</div>
+        <div class="text-secondary small">Approved organisations</div></div>
+    </div>
+    <div class="mt-4">
+      <a class="btn btn-success me-2" href="{% url 'opportunity_list' %}">Browse opportunities</a>
+      {% if not user.is_authenticated %}
+        <a class="btn btn-outline-success" href="{% url 'signup' %}">Create account</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if latest %}
+<section class="mb-5">
+  <div class="container">
+    <h2 class="h5 mb-3 text-danger">Latest opportunities</h2>
+    <div class="row g-3">
+      {% for opp in latest %}
+        <div class="col-md-4">
+          <div class="card h-100 p-3">
+            <h3 class="h5">{{ opp.job_type }}</h3>
+            <p class="mb-1">{{ opp.organisation.name }}</p>
+            <p class="mb-2 text-secondary small"><i class="bi bi-geo-alt"></i> {{ opp.location }}
+              &middot; {{ opp.slots }} slot(s)</p>
+            <a class="btn btn-outline-success mt-auto" href="{% url 'opportunity_detail' opp.pk %}">View details</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="mb-5">
+  <div class="container">
+    <h2 class="h5 mb-3 text-danger">How to use and navigate the system</h2>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+          <i class="bi bi-person-plus step-icon"></i>
+          <h3 class="card-title h4 mt-2">1. Create account</h3>
+          <p>Click Sign up to create your account, or log in if you already have one.</p>
+        </div></div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+          <i class="bi bi-search step-icon"></i>
+          <h3 class="card-title h4 mt-2">2. Explore opportunities</h3>
+          <p>Browse the available attachment opportunities directly on our platform.</p>
+        </div></div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+          <i class="bi bi-send-check step-icon"></i>
+          <h3 class="card-title h4 mt-2">3. Apply for attachments</h3>
+          <p>Log in and apply for the attachments that suit you.</p>
+        </div></div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+          <i class="bi bi-list-check step-icon"></i>
+          <h3 class="card-title h4 mt-2">4. Track your applications</h3>
+          <p>Stay updated on every application on your My applications page and by email.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="container">
+    <p class="text-secondary">We simplify the search for industrial attachments and early-career
+      placements. Our platform links ambitious university and college students with vetted
+      organisations, making the transition from classroom theory to practical workplace
+      experience seamless, transparent, and fast.</p>
+  </div>
+</section>
+{% endblock %}

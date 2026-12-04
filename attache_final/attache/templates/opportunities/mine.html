@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}My applications | AttachE{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h2 class="h4 text-danger">My applications</h2>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Organisation</th><th>Job type</th><th>Applied</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for a in applications %}
+        <tr>
+          <td><a class="text-decoration-none" href="{% url 'opportunity_detail' a.opportunity.pk %}">{{ a.opportunity.organisation.name }}</a></td>
+          <td>{{ a.opportunity.job_type }}</td>
+          <td>{{ a.applied_at|date:"d M Y" }}</td>
+          <td>{{ a.get_status_display }}</td>
+          <td>
+            {% if a.status == 'submitted' or a.status == 'shortlisted' %}
+              <form method="post" action="{% url 'withdraw_application' a.pk %}"
+                    onsubmit="return confirm('Withdraw this application?');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-danger">Withdraw</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-secondary">You have not applied yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

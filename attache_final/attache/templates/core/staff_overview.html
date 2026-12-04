@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Overview | AttachE{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h2 class="h4 text-danger">Platform overview</h2>
+  <p class="small text-secondary">For staff only. Manage records in the <a href="/admin/">admin area</a>.</p>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4"><div class="card p-3 text-center no-hover"><div class="stat-number">{{ students }}</div><div class="small text-secondary">Students</div></div></div>
+    <div class="col-6 col-md-4"><div class="card p-3 text-center no-hover"><div class="stat-number">{{ orgs_approved }}</div><div class="small text-secondary">Approved organisations</div></div></div>
+    <div class="col-6 col-md-4"><div class="card p-3 text-center no-hover"><div class="stat-number">{{ orgs_pending }}</div><div class="small text-secondary">Organisations awaiting approval</div></div></div>
+    <div class="col-6 col-md-6"><div class="card p-3 text-center no-hover"><div class="stat-number">{{ live_listings }}</div><div class="small text-secondary">Live listings (of {{ all_listings }})</div></div></div>
+    <div class="col-6 col-md-6"><div class="card p-3 text-center no-hover"><div class="stat-number">{{ applications }}</div><div class="small text-secondary">Applications</div></div></div>
+  </div>
+
+  <h3 class="h5">Recent applications</h3>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>When</th><th>Student</th><th>Organisation</th><th>Job type</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for a in recent_applications %}
+        <tr>
+          <td>{{ a.applied_at|date:"d M Y H:i" }}</td>
+          <td>{{ a.user.email }}</td>
+          <td>{{ a.opportunity.organisation.name }}</td>
+          <td>{{ a.opportunity.job_type }}</td>
+          <td>{{ a.get_status_display }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-secondary">No applications yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

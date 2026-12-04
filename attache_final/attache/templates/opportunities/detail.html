@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}{{ opportunity.job_type }} at {{ opportunity.organisation.name }} | AttachE{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <a class="small text-decoration-none" href="{% url 'opportunity_list' %}">&larr; All opportunities</a>
+  <h2 class="h3 text-danger mt-2">{{ opportunity.job_type }}</h2>
+  <p class="fs-5 mb-1">{{ opportunity.organisation.name }}</p>
+  <p class="text-secondary">
+    <i class="bi bi-geo-alt"></i> {{ opportunity.location }}
+    {% if opportunity.duration %}&middot; <i class="bi bi-clock"></i> {{ opportunity.duration }}{% endif %}
+    {% if opportunity.deadline %}&middot; <i class="bi bi-calendar-event"></i> Apply by {{ opportunity.deadline|date:"d M Y" }}{% endif %}
+    &middot; {{ opportunity.slots }} slot(s) left
+    {% if not opportunity.is_open %}&middot; <span class="badge bg-secondary">{{ opportunity.state }}</span>{% endif %}
+  </p>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      {% if show_details %}
+        <h3 class="h5">About the attachment</h3>
+        <p>{{ opportunity.description|linebreaksbr }}</p>
+        {% if opportunity.requirements %}
+          <h3 class="h5">Requirements</h3>
+          <p>{{ opportunity.requirements|linebreaksbr }}</p>
+        {% endif %}
+      {% else %}
+        <div class="locked-note">
+          <i class="bi bi-lock"></i> <a href="{% url 'login' %}">Log in</a> or <a href="{% url 'signup' %}">sign up</a> to read the full description and requirements.
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card p-3 mb-3 no-hover">
+        <h3 class="h6">Employer contact</h3>
+        {% if show_contact %}
+          <p class="mb-1"><i class="bi bi-envelope"></i> {{ opportunity.organisation.user.email }}</p>
+          <p class="mb-0"><i class="bi bi-telephone"></i> {{ opportunity.organisation.phone }}</p>
+        {% else %}
+          <p class="mb-0 text-secondary small"><i class="bi bi-lock"></i> <a href="{% url 'login' %}">Log in</a> to see the employer contact details.</p>
+        {% endif %}
+      </div>
+
+      {% if is_owner %}
+        <a class="btn btn-outline-success w-100" href="{% url 'opportunity_applicants' opportunity.pk %}">View applicants</a>
+      {% elif my_org %}
+        <p class="text-secondary small">Organisation accounts cannot apply.</p>
+      {% elif my_application %}
+        <button class="btn btn-secondary w-100" disabled>You applied: {{ my_application.get_status_display }}</button>
+      {% elif opportunity.is_open %}
+        {% if user.is_authenticated %}
+          <a class="btn btn-success w-100" href="{% url 'apply' opportunity.pk %}">Apply now</a>
+        {% else %}
+          <a class="btn btn-success w-100" href="{% url 'login' %}?next={% url 'apply' opportunity.pk %}">Log in to apply</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
