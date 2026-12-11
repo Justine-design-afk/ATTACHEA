@@ -1,4 +1,4 @@
-"""AttachE settings. Secrets and switches come from the .env file (see .env.example)."""
+
 import os
 from pathlib import Path
 from urllib.parse import urlparse

@@ -1,6 +1,4 @@
-"""Run this from the project folder:   python check_setup.py
-It looks for missing files, files that still hold old or default code, and leftovers
-from the removed payments feature. It changes nothing."""
+
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
